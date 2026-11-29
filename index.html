@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kids Creations</title>
+<meta name="description" content="Bold, easy coloring and word search books for kids ages 3 to 8. Screen-free fun and gift ideas, sold on Amazon.">
+<meta property="og:title" content="Kids Creations: coloring and word search books for kids">
+<meta property="og:description" content="Thick outlines, big letters, screen-free fun. Sold and shipped by Amazon.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#16151b);--ink:light-dark(#1b1a1f,#f4f1ea);--soft:light-dark(#57545e,#bdb8c6);
+--sun:light-dark(#ffd23f,#3a3016);--sunInk:light-dark(#1b1a1f,#ffe58a);--coral:#ff5d4d;--coralInk:#fff;
+--sky:#4fb3ff;--leaf:#5ccf6a;--grape:#9a6bff;--card:light-dark(#fff,#201f27);--line:light-dark(#1b1a1f,#e9e5dc)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,5vw,52px);font-weight:800}
+h2{font-size:clamp(30px,3.6vw,42px);font-weight:800}
+h3{font-size:24px;font-weight:800}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:8px}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--sun);color:var(--sunInk);border-bottom:3px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:10px max(5vw,16px)}
+.logo{font:800 22px/1 "Baloo 2",sans-serif;text-decoration:none;display:flex;align-items:center;gap:8px;margin-inline-end:auto}
+.logo svg{width:30px;height:30px}
+nav .links{display:flex;flex-wrap:wrap;gap:4px}
+nav .links a{text-decoration:none;font-weight:800;padding:10px 12px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center}
+nav .links a:hover{background:rgba(255,255,255,.45)}
+/* hero */
+.hero{background:var(--sun);color:var(--sunInk)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero p.lead{font-size:19px;margin:18px 0 26px;max-width:34em}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:14px;font-weight:800;text-decoration:none;border:3px solid var(--line);box-shadow:4px 4px 0 var(--line);transition:transform .15s,box-shadow .15s;white-space:nowrap}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--line)}
+.btn.primary{background:var(--coral);color:var(--coralInk);border-color:#1b1a1f;box-shadow:4px 4px 0 #1b1a1f}
+.btn.ghost{background:var(--card);color:var(--ink)}
+.fine{font-size:14px;color:inherit;opacity:.8;margin-top:14px}
+.page{position:relative;min-height:340px;aspect-ratio:6/5}
+.page>svg{position:absolute;inset:0;width:100%;height:100%}
+.fill{fill:#fff;animation:color 1s ease forwards;animation-delay:var(--d)}
+@keyframes color{to{fill:var(--c)}}
+@media(prefers-reduced-motion:reduce){.fill{animation:none;fill:var(--c)}}
+/* books */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px;margin-top:28px}
+.book{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:22px;display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:22px;align-items:start}
+.cover{aspect-ratio:17/22;width:100%;border:3px solid #1b1a1f;border-radius:6px 12px 12px 6px;box-shadow:6px 6px 0 rgba(0,0,0,.18);overflow:hidden}
+.cover.photo{aspect-ratio:auto;display:block;transition:transform .15s}.cover.photo:hover{transform:rotate(-2deg) scale(1.02)}.cover img{display:block;width:100%;height:auto}
+.tag{display:inline-block;font-size:14px;font-weight:800;background:var(--sun);color:var(--sunInk);border:2px solid var(--line);border-radius:999px;padding:2px 10px;margin-bottom:8px}
+.book p{color:var(--soft);margin:8px 0 12px}
+.book ul{margin:0 0 18px;padding-inline-start:1.2em}
+.book li{margin:4px 0}
+.sub{color:var(--soft);max-width:40em;margin-top:10px}
+@media(max-width:600px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.book{grid-template-columns:minmax(0,1fr)}.cover{max-width:200px}}
+/* why */
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:20px;margin-top:26px}
+.why div{border-top:4px solid var(--line);padding-top:14px}
+.why svg{width:52px;height:52px;margin-bottom:8px}
+.why p{color:var(--soft);margin-top:6px}
+/* gift */
+.gift{background:var(--coral);color:#fff}
+.gift .wrap{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.gift p{max-width:38em;margin-top:8px;font-size:18px}
+.gift .btn{background:#fff;color:#1b1a1f;border-color:#1b1a1f;box-shadow:4px 4px 0 #1b1a1f}
+footer{border-top:3px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;font-size:14px;color:var(--soft)}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top"><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="4" y="9" width="22" height="12" rx="3" fill="#ff5d4d" stroke="#1b1a1f" stroke-width="2.5" transform="rotate(-30 15 15)"/><path d="M24 4l4 2-3 3z" fill="#1b1a1f"/></svg>Kids Creations</a>
+    <div class="links"><a href="#books">Books</a><a href="#why">Why kids love them</a><a href="#gift">Gifts</a></div>
+  </div>
+</nav>
+
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Big, bold coloring and word search books for kids</h1>
+      <p class="lead">Coloring books with thick outlines and one simple picture per page, plus picture word searches that build early reading skills. Made for kids aged 3 to 8, with no screens needed.</p>
+      <div class="btns">
+        <a class="btn primary" href="#books">See the books</a>
+        <a class="btn ghost" href="https://www.amazon.com/dp/B0HHZHMCB6" rel="noopener">Buy on Amazon</a>
+      </div>
+      <p class="fine">Every book is sold and shipped by Amazon. Clicking a button takes you to the book's official Amazon page.</p>
+    </div>
+    <div class="page" role="img" aria-label="A coloring page with a smiling dragon, a flower and stars being colored in with crayons">
+      <svg viewBox="0 0 600 500" aria-hidden="true">
+        <defs><filter id="sh" x="-10%" y="-10%" width="130%" height="130%"><feDropShadow dx="10" dy="12" stdDeviation="0" flood-color="#1b1a1f" flood-opacity=".9"/></filter></defs>
+        <g transform="rotate(-3 300 250)">
+          <rect x="70" y="24" width="460" height="440" rx="10" fill="#fffdf7" stroke="#1b1a1f" stroke-width="5" filter="url(#sh)"/>
+          <g stroke="#1b1a1f" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+            <circle class="fill" style="--c:#ffd23f;--d:.2s" cx="150" cy="96" r="36"/>
+            <path d="M430 300 C430 360 440 400 445 440" fill="none"/>
+            <path class="fill" style="--c:#5ccf6a;--d:1.6s" d="M440 380 c30 -30 60 -20 66 -10 c-20 20 -46 26 -66 10z"/>
+            <g class="fill" style="--c:#ff5d4d;--d:.8s">
+              <circle cx="430" cy="226" r="30"/><circle cx="476" cy="262" r="30"/><circle cx="460" cy="316" r="30"/><circle cx="400" cy="316" r="30"/><circle cx="384" cy="262" r="30"/>
+            </g>
+            <circle cx="430" cy="276" r="26" fill="#ffd23f"/>
+            <path class="fill" style="--c:#9a6bff;--d:2.2s" d="M190 250 l-50 -60 l70 20 z"/>
+            <path class="fill" style="--c:#4fb3ff;--d:1.2s" d="M150 420 c-10 -90 30 -160 110 -160 c70 0 100 60 96 120 c-2 30 -20 50 -40 60 z"/>
+            <path class="fill" style="--c:#4fb3ff;--d:1.2s" d="M330 410 c40 10 70 -10 90 10 c-30 30 -80 30 -110 0z"/>
+            <path class="fill" style="--c:#ffd23f;--d:2s" d="M200 400 c0 -60 20 -100 60 -100 c40 0 60 40 56 96z"/>
+            <circle class="fill" style="--c:#4fb3ff;--d:1.2s" cx="230" cy="200" r="62"/>
+            <path class="fill" style="--c:#ff5d4d;--d:2.6s" d="M200 142 l12 -30 l16 28 M238 138 l16 -30 l14 32" />
+            <circle cx="212" cy="196" r="8" fill="#1b1a1f" stroke="none"/><circle cx="252" cy="196" r="8" fill="#1b1a1f" stroke="none"/>
+            <path d="M210 224 q22 20 44 0" fill="none"/>
+            <path class="fill" style="--c:#ffd23f;--d:2.8s" d="M350 90 l12 26 l28 3 l-21 19 l6 28 l-25 -14 l-25 14 l6 -28 l-21 -19 l28 -3z"/>
+            <path class="fill" style="--c:#5ccf6a;--d:3s" d="M470 70 l7 15 l16 2 l-12 11 l4 16 l-15 -8 l-14 8 l3 -16 l-12 -11 l16 -2z"/>
+          </g>
+        </g>
+        <g stroke="#1b1a1f" stroke-width="4" stroke-linejoin="round">
+          <g transform="rotate(-18 120 470)"><rect x="40" y="452" width="150" height="30" rx="5" fill="#ff5d4d"/><path d="M190 452 l34 15 l-34 15z" fill="#ffb3a8"/><rect x="62" y="452" width="14" height="30" fill="#1b1a1f" opacity=".25" stroke="none"/></g>
+          <g transform="rotate(-8 300 480)"><rect x="214" y="464" width="150" height="30" rx="5" fill="#4fb3ff"/><path d="M364 464 l34 15 l-34 15z" fill="#bfe3ff"/><rect x="236" y="464" width="14" height="30" fill="#1b1a1f" opacity=".25" stroke="none"/></g>
+        </g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="band" id="books">
+  <div class="wrap">
+    <h2>The books</h2>
+    <p class="sub">Two coloring books and two word search puzzle books, all paperbacks with simple, cheerful designs. Tap a button to see today's price, sample pages and delivery options on Amazon.</p>
+    <div class="grid" id="bookGrid"></div>
+  </div>
+</section>
+
+<section class="band" id="why" style="padding-top:0">
+  <div class="wrap">
+    <h2>Why kids love them (and parents too)</h2>
+    <div class="why">
+      <div><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="18" fill="#ffd23f" stroke="#1b1a1f" stroke-width="7"/></svg><h3>Extra-thick lines</h3><p>Bold outlines help small hands color neatly and finish a page they're proud of.</p></div>
+      <div><svg viewBox="0 0 52 52" aria-hidden="true"><rect x="10" y="6" width="32" height="40" rx="4" fill="#fff" stroke="#1b1a1f" stroke-width="4"/><circle cx="26" cy="24" r="9" fill="#4fb3ff" stroke="#1b1a1f" stroke-width="3"/></svg><h3>Big, clear letters</h3><p>Word searches with large letters, starting simple and growing with your child.</p></div>
+      <div><svg viewBox="0 0 52 52" aria-hidden="true"><path d="M26 6 l6 13 l14 2 l-10 10 l2 14 l-12 -7 l-12 7 l2 -14 l-10 -10 l14 -2z" fill="#ff5d4d" stroke="#1b1a1f" stroke-width="3.5" stroke-linejoin="round"/></svg><h3>Learning while playing</h3><p>Picture clues and NEW WORD boxes build reading and vocabulary.</p></div>
+      <div><svg viewBox="0 0 52 52" aria-hidden="true"><rect x="6" y="14" width="40" height="26" rx="6" fill="#5ccf6a" stroke="#1b1a1f" stroke-width="4"/><path d="M18 14 v-6 h16 v6" fill="none" stroke="#1b1a1f" stroke-width="4"/></svg><h3>Screen-free fun</h3><p>Good for quiet time at home, car rides, flights and restaurants.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="gift band" id="gift">
+  <div class="wrap">
+    <div>
+      <h2>An easy gift for Christmas and birthdays</h2>
+      <p>A screen-free stocking stuffer or birthday present. Add a box of crayons and it's ready to wrap. Amazon handles payment and delivery, so you can send it straight to the child.</p>
+    </div>
+    <a class="btn" href="#books">Pick a book</a>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <p>Kids Creations: coloring and activity books by Rishikesh Singh.</p>
+    <p>Books are sold and shipped by Amazon. Amazon and the Amazon logo are trademarks of Amazon.com, Inc. or its affiliates.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var books=[
+    {title:"My Big Bold & Cute Coloring Book",tag:"Coloring · ages 3 to 8",url:"https://www.amazon.com/dp/B0HDY8MFMM",img:"https://m.media-amazon.com/images/I/71qq71hAX0L._SL800_.jpg",
+     text:"15 adorable, easy-to-color pages full of fairy-tale magic for little artists.",
+     points:["Friendly dragons, sweet princesses, magical unicorns and whimsical castles","Extra-thick outlines and simple, charming designs","For boys and girls ages 3 to 8"]},
+    {title:"Color Me",tag:"Coloring · 8.5 × 11 pages",url:"https://www.amazon.com/dp/B0HHZHMCB6",img:"https://m.media-amazon.com/images/I/719leqLyezL._SL800_.jpg",
+     text:"Cute animals, playful dragons and pretty flowers with big, bold outlines.",
+     points:["Adorable animals, playful dragons and flower designs","Thick, clear lines that are easy for small hands","One design per page, for home, travel and quiet time"]},
+    {title:"Christmas Word Search for Kids Ages 5–7",tag:"Word search · ages 5 to 7",url:"https://www.amazon.com/dp/B0HSLFVJ6N",img:"https://m.media-amazon.com/images/I/71u7DgtqttL._SL800_.jpg",
+     text:"Picture puzzles that help beginning readers find words like STAR, SANTA, COOKIE and SNOWMAN, then color the picture too.",
+     points:["50 Christmas picture word search puzzles","Small grids with extra-large letters; words only go across and down","A picture to color for every word, plus a certificate and answer key"]},
+    {title:"Dinosaur Word Search for Kids Ages 6–8",tag:"Word search · ages 6 to 8",url:"https://www.amazon.com/dp/B0HSTPCFYQ",img:"https://m.media-amazon.com/images/I/71h5GuK0-wL._SL800_.jpg",
+     text:"80 dino puzzles about meat eaters, gentle giants, flying reptiles, sea monsters and fossil digs.",
+     points:["80 puzzles in 20 themes, with Easy, Medium and Tricky levels","A NEW WORD box on every page, from FOSSIL to TRICERATOPS","Big 8.5 × 11 pages with large, clear letters, plus a certificate and answer key"]}
+  ];
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  document.getElementById("bookGrid").innerHTML=books.map(function(b){
+    return '<article class="book"><a class="cover photo" href="'+esc(b.url)+'" rel="noopener" aria-label="'+esc(b.title)+' on Amazon"><img src="'+esc(b.img)+'" alt="Cover of '+esc(b.title)+'" loading="lazy"></a>'+
+      '<div><span class="tag">'+esc(b.tag)+'</span><h3>'+esc(b.title)+'</h3><p>'+esc(b.text)+'</p><ul>'+
+      b.points.map(function(p){return '<li>'+esc(p)+'</li>';}).join("")+
+      '</ul><a class="btn primary" href="'+esc(b.url)+'" rel="noopener">View on Amazon</a></div></article>';
+  }).join("");
+})();
+</script>
+</body>
+</html>
