@@ -57,6 +57,7 @@ nav .links a:hover{background:rgba(255,255,255,.45)}
 .book{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:22px;display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:22px;align-items:start}
 .cover{aspect-ratio:17/22;width:100%;border:3px solid #1b1a1f;border-radius:6px 12px 12px 6px;box-shadow:6px 6px 0 rgba(0,0,0,.18);overflow:hidden}
 .cover.photo{aspect-ratio:auto;display:block;transition:transform .15s}.cover.photo:hover{transform:rotate(-2deg) scale(1.02)}.cover img{display:block;width:100%;height:auto}
+.tag.xmas{font-size:16px;margin-bottom:14px;background:#fff;color:#1b1a1f}
 .tag{display:inline-block;font-size:14px;font-weight:800;background:var(--sun);color:var(--sunInk);border:2px solid var(--line);border-radius:999px;padding:2px 10px;margin-bottom:8px}
 .book p{color:var(--soft);margin:8px 0 12px}
 .book ul{margin:0 0 18px;padding-inline-start:1.2em}
@@ -81,18 +82,19 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 <nav aria-label="Main">
   <div class="wrap">
     <a class="logo" href="#top"><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="4" y="9" width="22" height="12" rx="3" fill="#ff5d4d" stroke="#1b1a1f" stroke-width="2.5" transform="rotate(-30 15 15)"/><path d="M24 4l4 2-3 3z" fill="#1b1a1f"/></svg>Kids Creations</a>
-    <div class="links"><a href="#books">Books</a><a href="#why">Why kids love them</a><a href="#gift">Gifts</a></div>
+    <div class="links"><a href="#christmas">Christmas</a><a href="#books">Books</a><a href="#why">Why kids love them</a><a href="#gift">Gifts</a></div>
   </div>
 </nav>
 
 <header class="hero band" id="top">
   <div class="wrap">
     <div>
+      <span class="tag xmas">🎄 Christmas gift ideas · ages 4 to 8</span>
       <h1>Big, bold coloring and word search books for kids</h1>
       <p class="lead">Coloring books with thick outlines and one simple picture per page, plus picture word searches that build early reading skills. Made for kids aged 3 to 8, with no screens needed.</p>
       <div class="btns">
-        <a class="btn primary" href="#books">See the books</a>
-        <a class="btn ghost" href="https://www.amazon.com/dp/B0HHZHMCB6" rel="noopener">Buy on Amazon</a>
+        <a class="btn primary" href="#christmas">See the Christmas books</a>
+        <a class="btn ghost" href="https://www.amazon.com/dp/B0HSLFVJ6N" rel="noopener">Buy on Amazon</a>
       </div>
       <p class="fine">Every book is sold and shipped by Amazon. Clicking a button takes you to the book's official Amazon page.</p>
     </div>
@@ -131,10 +133,18 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 </header>
 
 <main>
-<section class="band" id="books">
+<section class="band" id="christmas">
   <div class="wrap">
-    <h2>The books</h2>
-    <p class="sub">Two coloring books and two word search puzzle books, all paperbacks with simple, cheerful designs. Tap a button to see today's price, sample pages and delivery options on Amazon.</p>
+    <h2>Christmas books for kids</h2>
+    <p class="sub">Screen-free gifts and stocking stuffers for ages 4 to 8. Tap a button to see today's price, sample pages and delivery dates on Amazon.</p>
+    <div class="grid" id="xmasGrid"></div>
+  </div>
+</section>
+
+<section class="band" id="books" style="padding-top:0">
+  <div class="wrap">
+    <h2>More books</h2>
+    <p class="sub">Coloring and word search paperbacks with simple, cheerful designs, for every time of year.</p>
     <div class="grid" id="bookGrid"></div>
   </div>
 </section>
@@ -157,7 +167,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
       <h2>An easy gift for Christmas and birthdays</h2>
       <p>A screen-free stocking stuffer or birthday present. Add a box of crayons and it's ready to wrap. Amazon handles payment and delivery, so you can send it straight to the child.</p>
     </div>
-    <a class="btn" href="#books">Pick a book</a>
+    <a class="btn" href="#christmas">Pick a Christmas book</a>
   </div>
 </section>
 </main>
@@ -171,27 +181,34 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 
 <script>
 (function(){
+  var xmas=[
+    {title:"Christmas Coloring Book for Kids Ages 4–8",tag:"Coloring · ages 4 to 8",url:"https://www.amazon.com/dp/B0HT8XLFGZ",img:"https://m.media-amazon.com/images/I/71mNph6PNQL._SL800_.jpg",
+     text:"21 cute and easy holiday pictures of Santa, reindeer, snowmen, elves and animals.",
+     points:["21 big, simple Christmas pictures, one per page","Thick outlines that are easy for small hands","A fun Christmas gift and stocking stuffer for boys and girls"]},
+    {title:"Christmas Word Search for Kids Ages 5–7",tag:"Word search · ages 5 to 7",url:"https://www.amazon.com/dp/B0HSLFVJ6N",img:"https://m.media-amazon.com/images/I/71u7DgtqttL._SL800_.jpg",
+     text:"Picture puzzles that help beginning readers find words like STAR, SANTA, COOKIE and SNOWMAN, then color the picture too.",
+     points:["50 Christmas picture word search puzzles","Small grids with extra-large letters; words only go across and down","A picture to color for every word, plus a certificate and answer key"]}
+  ];
   var books=[
     {title:"My Big Bold & Cute Coloring Book",tag:"Coloring · ages 3 to 8",url:"https://www.amazon.com/dp/B0HDY8MFMM",img:"https://m.media-amazon.com/images/I/71qq71hAX0L._SL800_.jpg",
      text:"15 adorable, easy-to-color pages full of fairy-tale magic for little artists.",
      points:["Friendly dragons, sweet princesses, magical unicorns and whimsical castles","Extra-thick outlines and simple, charming designs","For boys and girls ages 3 to 8"]},
-    {title:"Color Me",tag:"Coloring · 8.5 × 11 pages",url:"https://www.amazon.com/dp/B0HHZHMCB6",img:"https://m.media-amazon.com/images/I/719leqLyezL._SL800_.jpg",
+    {title:"Color Me",tag:"Coloring · ages 4 to 14",url:"https://www.amazon.com/dp/B0HTC7H6F5",img:"https://m.media-amazon.com/images/I/710hfOg0W4L._SL800_.jpg",
      text:"Cute animals, playful dragons and pretty flowers with big, bold outlines.",
      points:["Adorable animals, playful dragons and flower designs","Thick, clear lines that are easy for small hands","One design per page, for home, travel and quiet time"]},
-    {title:"Christmas Word Search for Kids Ages 5–7",tag:"Word search · ages 5 to 7",url:"https://www.amazon.com/dp/B0HSLFVJ6N",img:"https://m.media-amazon.com/images/I/71u7DgtqttL._SL800_.jpg",
-     text:"Picture puzzles that help beginning readers find words like STAR, SANTA, COOKIE and SNOWMAN, then color the picture too.",
-     points:["50 Christmas picture word search puzzles","Small grids with extra-large letters; words only go across and down","A picture to color for every word, plus a certificate and answer key"]},
     {title:"Dinosaur Word Search for Kids Ages 6–8",tag:"Word search · ages 6 to 8",url:"https://www.amazon.com/dp/B0HSTPCFYQ",img:"https://m.media-amazon.com/images/I/71h5GuK0-wL._SL800_.jpg",
      text:"80 dino puzzles about meat eaters, gentle giants, flying reptiles, sea monsters and fossil digs.",
      points:["80 puzzles in 20 themes, with Easy, Medium and Tricky levels","A NEW WORD box on every page, from FOSSIL to TRICERATOPS","Big 8.5 × 11 pages with large, clear letters, plus a certificate and answer key"]}
   ];
   function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
-  document.getElementById("bookGrid").innerHTML=books.map(function(b){
+  function card(b){
     return '<article class="book"><a class="cover photo" href="'+esc(b.url)+'" rel="noopener" aria-label="'+esc(b.title)+' on Amazon"><img src="'+esc(b.img)+'" alt="Cover of '+esc(b.title)+'" loading="lazy"></a>'+
       '<div><span class="tag">'+esc(b.tag)+'</span><h3>'+esc(b.title)+'</h3><p>'+esc(b.text)+'</p><ul>'+
       b.points.map(function(p){return '<li>'+esc(p)+'</li>';}).join("")+
       '</ul><a class="btn primary" href="'+esc(b.url)+'" rel="noopener">View on Amazon</a></div></article>';
-  }).join("");
+  }
+  document.getElementById("xmasGrid").innerHTML=xmas.map(card).join("");
+  document.getElementById("bookGrid").innerHTML=books.map(card).join("");
 })();
 </script>
 </body>
